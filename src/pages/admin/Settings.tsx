@@ -7,8 +7,8 @@ import 'react-toastify/dist/ReactToastify.css';
 
 const Settings: React.FC = () => {
   const defaultGeneralSettings = {
-    siteName: 'Mavericks',
-    siteUrl: 'https://mavericks.nijohn.dev',
+    siteName: 'Simba Supermarket',
+    siteUrl: 'https://simbasupermarket.rw',
     adminEmail: 'admin.mavericks@gmail.com',
     dateFormat: 'MM/DD/YYYY',
     timeFormat: '12-hour',

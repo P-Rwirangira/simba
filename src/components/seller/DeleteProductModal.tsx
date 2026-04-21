@@ -19,9 +19,47 @@ export default function DeleteProductModal({
   const [deleteProduct, { isLoading }] = useDeleteProductMutation();
 
   const handleDelete = async () => {
-    const response = await deleteProduct(productId).unwrap();
-    if (response.ok) {
-      toast.success(response.message, {
+    try {
+      // unwrap() can throw on network/query errors, so wrap in try/catch
+      const response = await deleteProduct(productId).unwrap();
+      // Use a single `any` cast and explicit boolean coercion so TypeScript
+      // is not dependent on a specific backend response shape.
+      const resAny = response as any;
+      const ok = Boolean(resAny?.ok ?? resAny?.success);
+      const message =
+        typeof resAny?.message === 'string' ? resAny.message : ok ? 'Product deleted' : 'Failed to delete product';
+
+      if (ok) {
+        toast.success(message, {
+          position: 'bottom-left',
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'dark',
+          transition: Bounce,
+        });
+        handleOpenDeleteModal();
+        dispatch(setCrudProductBehaviour(true));
+      } else {
+        toast.error(message, {
+          position: 'bottom-left',
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          progress: undefined,
+          theme: 'dark',
+          transition: Bounce,
+        });
+      }
+    } catch (error: any) {
+      // Generic failure handling — include backend-provided message where available
+      const errMsg = error?.data?.message ?? error?.message ?? 'An error occurred while deleting the product';
+      toast.error(errMsg, {
         position: 'bottom-left',
         autoClose: 3000,
         hideProgressBar: false,
@@ -32,8 +70,6 @@ export default function DeleteProductModal({
         theme: 'dark',
         transition: Bounce,
       });
-      handleOpenDeleteModal();
-      dispatch(setCrudProductBehaviour(true));
     }
   };
 

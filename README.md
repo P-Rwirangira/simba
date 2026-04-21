@@ -7,7 +7,7 @@
 <img src='https://coveralls.io/repos/github/atlp-rwanda/e-commerce-mavericks-fn/badge.svg?branch=develop' alt='Coverage Status' />
 </a>
 
-# MAVERICKS FRONT END REPOSITORY
+# Simba Supermarket
 
 ## Introduction
 

@@ -30,7 +30,7 @@ export interface IProductResponse {
 }
 
 export default function Products() {
-  const { data, isLoading, isError, refetch } = useGetProductsBySellerQuery();
+  const { data: productsResponse, isLoading, isError, refetch } = useGetProductsBySellerQuery();
   const [products, setProducts] = useState<IProduct[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [openDeleteModal, setOpenDeleteModal] = useState(false);
@@ -38,8 +38,13 @@ export default function Products() {
   const isProductCrudChanged = useSelector((state: RootState) => state.products.isProductAddedOrUpdatedOrDeleted);
 
   useEffect(() => {
-    if (data) {
-      setProducts(data.data);
+    if (productsResponse) {
+      // Support multiple possible response shapes:
+      // - { data: IProduct[], ok: boolean }
+      // - IProduct[]
+      // - legacy/other wrapper shapes (defensive)
+      const list = Array.isArray(productsResponse) ? productsResponse : (productsResponse as any).data ?? [];
+      setProducts(list);
     }
 
     let timer: any;
@@ -53,7 +58,7 @@ export default function Products() {
     if (isProductCrudChanged) {
       refetch();
     }
-  }, [data, refetch, isError, isProductCrudChanged]);
+  }, [productsResponse, refetch, isError, isProductCrudChanged]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchQuery(e.target.value);

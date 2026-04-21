@@ -147,7 +147,7 @@ export const ProductDetail = () => {
         const message: string = result.data.message;
         toast.success(message, toastConfig);
       }
-      // eslint-disable-next-line no-empty
+       
     } catch (error) { }
   };
 

@@ -9,10 +9,10 @@ function Footer() {
         {/* <Chat /> */}
         <div className='p-3 md:p-4 xl:px-10 2xl:w-[1440px] grid grid-cols-2 md:grid-cols-5 xl:grid-cols-6 gap-x-20 gap-y-5 sm:gap-5 md:gap-2'>
           <div className='flex flex-col md:row-span-1 md:col-start-1 md:col-end-3 gap-3'>
-            <FooterTitle title={'mavericks'} />
+            <FooterTitle title={'Simba Supermarket'} />
             <div className='leading-none text-xs md:text-base break-words flex flex-col gap-3 font-light flex-grow'>
               <p>K309 St , Makuza plaza, Nyarugenge , Kigali, Rwanda</p>
-              <p>andela.mavericks@gmail.com</p>
+              <p>info@simbasupermarket.rw</p>
               <p>+250 788 888 888</p>
             </div>
             <div className='flex gap-2'>
@@ -71,7 +71,7 @@ function Footer() {
           </div>
         </div>
         <p className='p-3 md:p-4 xl:px-10 2xl:w-[1440px] text-xs text-center xl:text-left '>
-          &copy; {new Date().getFullYear()} Mavericks Shop. All rights reserved.
+          &copy; {new Date().getFullYear()} Simba Supermarket. All rights reserved.
         </p>
       </div>
     </>

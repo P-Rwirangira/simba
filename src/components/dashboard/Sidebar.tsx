@@ -1,5 +1,5 @@
 import { FiLogOut } from 'react-icons/fi';
-import logo from '../../assets/logo.png';
+import simbaLogo from '../../assets/simba_logo.png';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { clearUserData } from '../../redux/slices/userSlice';
@@ -40,8 +40,18 @@ export default function Sidebar({ sidebarLinks }: { sidebarLinks: IsidebarLinks[
       >
         <div className='p-6'>
           <div className='text-center font-semibold text-2xl mb-6 static'>
-            <Link to='/'>
-              MAVERICKS <img src={logo} alt='' className='absolute top-5 right-5' width={40} height={40} />
+            <Link to='/' className='flex items-center justify-center gap-3'>
+              <img
+                src={simbaLogo}
+                alt='Simba Supermarket logo'
+                className='w-10 h-10 rounded-full'
+                width={40}
+                height={40}
+              />
+              <div className='text-left'>
+                <div className='text-xl font-bold'>Simba Supermarket</div>
+                <div className='text-sm font-light'>Online Shopping</div>
+              </div>
             </Link>
           </div>
           <nav>

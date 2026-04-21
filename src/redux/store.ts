@@ -1,6 +1,7 @@
 // src/store.js
 import { configureStore } from '@reduxjs/toolkit';
 import { mavericksApi } from '../services';
+import { productsApi } from '../services/productApi';
 import { setupListeners } from '@reduxjs/toolkit/query';
 import registerReducer from './slices/registerSlice';
 import userReducer from './slices/userSlice';
@@ -12,7 +13,6 @@ import activeMenuReducer from './slices/buyerDashboard';
 import cartReducer from './slices/cartSlice';
 import orderItemsReducer from './slices/orderItemsSlice';
 import wishlistReducer from './slices/wishlistSlice';
-
 
 export const store = configureStore({
   reducer: {
@@ -26,9 +26,12 @@ export const store = configureStore({
     orderItems: orderItemsReducer,
     cart: cartReducer,
     wishlist: wishlistReducer,
+    // keep the original mavericks API reducer
     [mavericksApi.reducerPath]: mavericksApi.reducer,
+    // add the local products API reducer so both can coexist
+    [productsApi.reducerPath]: productsApi.reducer,
   },
-  middleware: getDefaultMiddleware => getDefaultMiddleware().concat(mavericksApi.middleware),
+  middleware: getDefaultMiddleware => getDefaultMiddleware().concat(mavericksApi.middleware, productsApi.middleware),
 });
 
 // Setup listeners for RTK Query feature

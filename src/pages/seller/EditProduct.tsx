@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+ 
 import { useEffect, useState } from 'react';
 import { useForm, SubmitHandler } from 'react-hook-form';
 import Navbar from '../../components/dashboard/Navbar';
@@ -70,7 +70,12 @@ const EditProduct = () => {
     const dispatch = useDispatch();
 
     try {
-      const response = await updateProduct({ productId: id, updatedData }).unwrap();
+      if (!id) {
+        toast.error('Missing product id. Cannot update product.');
+        return;
+      }
+      const productIdStr = String(id);
+      const response = await updateProduct({ productId: productIdStr, updatedData: updatedData as any }).unwrap();
       if (response.ok) {
         toast.success(response.message, {
           position: 'bottom-left',
